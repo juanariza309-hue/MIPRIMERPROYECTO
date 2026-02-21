@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Juanda Dev</title>
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    background:black;
+    font-family:'Poppins',sans-serif;
+    color:white;
+}
+
+/* CANVAS */
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:-1;
+}
+
+/* NAV */
+nav{
+    position:fixed;
+    width:100%;
+    top:0;
+    text-align:center;
+    padding:20px 0;
+    background:rgba(0,0,0,0.4);
+    backdrop-filter:blur(8px);
+}
+
+nav a{
+    color:#00f5ff;
+    margin:0 20px;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+}
+nav a:hover{color:white;}
+
+/* HERO */
+header{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    position:relative;
+}
+
+/* COHETE */
+.rocket{
+    position:absolute;
+    bottom:-200px;
+    width:120px;
+    animation:shake 0.1s infinite alternate,
+               launch 4s ease-in forwards;
+}
+
+@keyframes shake{
+    from{transform:translateX(-2px);}
+    to{transform:translateX(2px);}
+}
+
+@keyframes launch{
+    0%{bottom:-200px;}
+    20%{bottom:0;}
+    100%{bottom:130vh;}
+}
+
+/* FUEGO REALISTA */
+.flame{
+    position:absolute;
+    bottom:-80px;
+    left:50%;
+    transform:translateX(-50%);
+    width:30px;
+    height:80px;
+    background:radial-gradient(circle, yellow 0%, orange 50%, red 100%);
+    border-radius:50%;
+    animation:flame 0.1s infinite alternate;
+    filter:blur(3px);
+}
+
+@keyframes flame{
+    from{height:80px;}
+    to{height:100px;}
+}
+
+/* TITULO */
+h1{
+    font-size:70px;
+    background:linear-gradient(90deg,#00f5ff,#00ff88);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    opacity:0;
+    animation:fadeIn 2s forwards;
+    animation-delay:4s;
+}
+
+@keyframes fadeIn{
+    to{opacity:1;}
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<nav>
+<a href="#">Inicio</a>
+<a href="#">Habilidades</a>
+<a href="#">Proyectos</a>
+<a href="#">Contacto</a>
+</nav>
+
+<header>
+
+<div class="rocket">
+<svg viewBox="0 0 60 150">
+    <defs>
+        <linearGradient id="bodyGrad" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="100%" stop-color="#cfd8dc"/>
+        </linearGradient>
+    </defs>
+
+    <!-- Cuerpo -->
+    <rect x="20" y="40" width="20" height="80" fill="url(#bodyGrad)" rx="10"/>
+
+    <!-- Punta -->
+    <polygon points="20,40 30,10 40,40" fill="#ff3b3b"/>
+
+    <!-- Ventana -->
+    <circle cx="30" cy="70" r="8" fill="#00f5ff" stroke="#0ff" stroke-width="2"/>
+
+    <!-- Aletas -->
+    <polygon points="20,120 5,140 20,135" fill="#00f5ff"/>
+    <polygon points="40,120 55,140 40,135" fill="#00f5ff"/>
+</svg>
+
+<div class="flame"></div>
+</div>
+
+<h1>Juanda Dev 🚀</h1>
+
+</header>
+
+<script>
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let stars = [];
+
+for(let i=0;i<200;i++){
+    stars.push({
+        x:Math.random()*canvas.width,
+        y:Math.random()*canvas.height,
+        size:Math.random()*2,
+        speed:Math.random()*1+0.2
+    });
+}
+
+function animate(){
+    ctx.fillStyle="black";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle="white";
+    stars.forEach(star=>{
+        ctx.beginPath();
+        ctx.arc(star.x,star.y,star.size,0,Math.PI*2);
+        ctx.fill();
+
+        star.y += star.speed;
+
+        if(star.y > canvas.height){
+            star.y = 0;
+            star.x = Math.random()*canvas.width;
+        }
+    });
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
